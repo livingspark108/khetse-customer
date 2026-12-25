@@ -48,7 +48,7 @@ class LocalNotificationService {
     if (await _notificationsPlugin
         .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>()
-        ?.requestPermission() ??
+        ?.requestNotificationsPermission() ??
         false) {
       print("Android 13+ notification permission granted");
     }

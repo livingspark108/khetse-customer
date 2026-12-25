@@ -404,7 +404,13 @@ showToast("OTP sent check Whatsapp No");
                     screenId: screenId,
                   )));
 
-        }}});
+        } else {
+          showToast(result.message ?? AppLocalizations.of(context)!.txt_something_went_wrong);
+        }
+      } else {
+        showToast(AppLocalizations.of(context)!.txt_something_went_wrong);
+      }
+    });
 
 
 

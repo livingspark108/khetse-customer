@@ -350,17 +350,18 @@ class _OtpVerificationScreenState extends BaseRouteState {
 
 // resend API
         showOnlyLoaderDialog();
-        await apiHelper.resendOTP(phoneNumber).then((result) async {
-          if (result != null) {
-            if (result.status == "1") {
-              hideLoader();
-              _cOtp.clear();
-              _seconds = 60;
-              startTimer();
-              setState(() {});
-            } else {
-              hideLoader();
-            }
+        // sendOtp delivers a 6-digit code on WhatsApp; the old resendotp endpoint
+        // sends a 5-character SMS code that this screen can't accept.
+        await apiHelper.sendotp(phoneNumber!).then((result) async {
+          hideLoader();
+          if (result != null && result.status == "1") {
+            _cOtp.clear();
+            _seconds = 60;
+            startTimer();
+          } else {
+            showSnackBar(
+                key: _scaffoldKey,
+                snackBarMessage: result?.message ?? AppLocalizations.of(context)!.txt_something_went_wrong);
           }
         });
 

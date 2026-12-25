@@ -441,6 +441,12 @@ class _LoginScreenState extends BaseRouteState {
                       loginType: 0,
                     ));
               }
+            } else {
+              hideLoader();
+              showSnackBar(
+                  key: _scaffoldKey1,
+                  snackBarMessage:
+                      '${AppLocalizations.of(context)!.txt_something_went_wrong}');
             }
           });
         } else if (_cPhone.text.trim().isEmpty) {

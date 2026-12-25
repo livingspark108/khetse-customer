@@ -14,6 +14,7 @@ import 'package:user/models/appInfoModel.dart';
 import 'package:user/models/appNoticeModel.dart';
 import 'package:user/models/appSettingModel.dart';
 import 'package:user/models/businessLayer/dioResult.dart';
+import 'package:user/networking/api_dio.dart';
 import 'package:user/models/businessLayer/global.dart' as global;
 import 'package:user/models/cancelReasonModel.dart';
 import 'package:user/models/cartModel.dart';
@@ -65,7 +66,7 @@ class APIHelper {
   Future<dynamic> addAddress(Address address) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'type': address.type,
@@ -109,7 +110,7 @@ class APIHelper {
       int? varientId, double rating, String description) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'varient_id': varientId,
@@ -142,7 +143,7 @@ class APIHelper {
     try {
       // Add product to wishlist and remove from wishlist same API no need to pass any flag logic is handled from backend
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'varient_id': varientId,
@@ -172,7 +173,7 @@ class APIHelper {
   Future<dynamic> addToCart({int? qty, int? varientId, int? special}) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'qty': qty,
@@ -209,7 +210,7 @@ class APIHelper {
   Future<dynamic> saveFcmToken(String fcmToken) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
@@ -241,7 +242,7 @@ class APIHelper {
     try {
       // Add all the  product from wishlist to cart
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'store_id': global.nearStoreModel!.id
@@ -271,7 +272,7 @@ class APIHelper {
     try {
       // Add all the  product from wishlist to cart
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'phone': phone,
 
@@ -298,7 +299,7 @@ class APIHelper {
   Future<dynamic> appAboutUs() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}appaboutus',
           options: Options(
@@ -320,7 +321,7 @@ class APIHelper {
   Future<dynamic> privacyPolicy() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}privacy_policy',
           options: Options(
@@ -342,7 +343,7 @@ class APIHelper {
   Future<dynamic> applyCoupon({String? cartId, String? couponCode, String? userID}) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData =
           FormData.fromMap({'cart_id': cartId, 'coupon_code': couponCode,'user_id': userID});
       response = await dio.post('${global.baseUrl}apply_coupon',
@@ -368,7 +369,7 @@ class APIHelper {
   Future<dynamic> appTermsOfService() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}appterms',
           options: Options(
@@ -389,7 +390,7 @@ class APIHelper {
 
   Future<List<FAQ>> faqList() async {
     try {
-      var dio = Dio();
+      var dio = createDio();
       final response = await dio.get(
         '${global.baseUrl}faq_list',
         options: Options(
@@ -411,7 +412,7 @@ class APIHelper {
 
   Future<List<OrderReview>> getOrderReviews() async {
     try {
-      var dio = Dio();
+      var dio = createDio();
       final response = await dio.get(
         '${global.baseUrl}get_all_order_reviews',
         options: Options(
@@ -435,7 +436,7 @@ class APIHelper {
   }
   Future<List<OrderReview>> mark() async {
     try {
-      var dio = Dio();
+      var dio = createDio();
 
       var formData = FormData.fromMap({
 
@@ -465,7 +466,7 @@ class APIHelper {
   Future<dynamic> barcodeScanResult(String code) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap(
           {'ean_code': code, 'store_id': global.nearStoreModel!.id});
       response = await dio.post('${global.baseUrl}search',
@@ -490,7 +491,7 @@ class APIHelper {
       String? transactionId, int? planId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'buy_status': buyStatus,
@@ -520,7 +521,7 @@ class APIHelper {
   Future<dynamic> calbackRequest(String? storeId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap(
           {'user_id': global.currentUser!.id, 'store_id': storeId});
       response = await dio.post('${global.baseUrl}callback_req',
@@ -611,7 +612,7 @@ class APIHelper {
   Future<dynamic> changePassword(String? phoneNumber, String password) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap(
           {'user_phone': phoneNumber, 'user_password': password});
       response = await dio.post('${global.baseUrl}change_password',
@@ -641,7 +642,7 @@ class APIHelper {
       String? paymentGateway}) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'cart_id': cartId,
         'payment_method': paymentMethod,
@@ -728,7 +729,7 @@ class APIHelper {
   Future<dynamic> deleteAllNotification() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
       });
@@ -754,7 +755,7 @@ class APIHelper {
   Future<dynamic> deleteOrder(String? cartId, String? cancelReason) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'cart_id': cartId,
         'reason': cancelReason,
@@ -781,7 +782,7 @@ class APIHelper {
   Future<dynamic> delFromCart({int? varientId}) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'varient_id': varientId,
@@ -808,7 +809,7 @@ class APIHelper {
   Future<dynamic> editAddress(Address address) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'address_id': address.addressId,
         'user_id': global.currentUser!.id,
@@ -846,7 +847,7 @@ class APIHelper {
   Future<dynamic> firebaseOTPVerification(String? phone, String? status) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_phone': phone, 'status': status});
       response = await dio.post('${global.baseUrl}verifyOtpPassfirebase',
           data: formData,
@@ -870,7 +871,7 @@ class APIHelper {
   Future<dynamic> forgotPassword(String userPhone) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_phone': userPhone});
       response = await dio.post('${global.baseUrl}forget_password',
           data: formData,
@@ -894,7 +895,7 @@ class APIHelper {
     try {
       print("ORDER HISTORY REFRESHED>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
       });
@@ -921,7 +922,7 @@ class APIHelper {
     try {
       print("ORDER HISTORY REFRESHED>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
       });
@@ -949,7 +950,7 @@ class APIHelper {
     print(global.nearStoreModel!.id);
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'store_id': global.nearStoreModel!.id
@@ -977,7 +978,7 @@ class APIHelper {
   Future<dynamic> getAllNotification(int page) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_id': global.currentUser!.id});
       response = await dio.post('${global.baseUrl}notificationlist?page=$page',
           data: formData,
@@ -1001,7 +1002,7 @@ class APIHelper {
   Future<dynamic> getAppInfo(int? userId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_id': userId});
       response = await dio.post('${global.baseUrl}app_info',
           data: formData,
@@ -1027,7 +1028,7 @@ class APIHelper {
   Future<dynamic> getAppNotice() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}app_notice',
           options: Options(
@@ -1049,7 +1050,7 @@ class APIHelper {
   Future<dynamic> getAppSetting() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_id': global.currentUser!.id});
       response = await dio.post('${global.baseUrl}appsetting',
           data: formData,
@@ -1072,7 +1073,7 @@ class APIHelper {
   Future<dynamic> getBannerProductDetail(int? varientId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'varient_id': varientId,
         'store_id': global.nearStoreModel!.id,
@@ -1100,7 +1101,7 @@ class APIHelper {
   Future<dynamic> getCancelReason() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}cancelling_reasons',
           options: Options(
@@ -1124,7 +1125,7 @@ class APIHelper {
       CategoryFilter categoryFilter, int page) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         'byname': categoryFilter.byname,
@@ -1154,7 +1155,7 @@ class APIHelper {
       int? catId, int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         'cat_id': catId,
@@ -1211,7 +1212,7 @@ class APIHelper {
   Future<dynamic> getCity() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}city',
           options: Options(
@@ -1234,7 +1235,7 @@ class APIHelper {
   Future<dynamic> getCompletedOrders(int page) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
       });
@@ -1261,7 +1262,7 @@ class APIHelper {
   Future<dynamic> getCoupons({String? cartId}) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap(
           {'user_id': global.currentUser!.id, 'cart_id': cartId, "store_id": global.nearStoreModel!.id});
       response = await dio.post('${global.baseUrl}couponlist',
@@ -1287,7 +1288,7 @@ class APIHelper {
   Future<dynamic> getDealProducts(int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         'user_id': global.currentUser!.id,
@@ -1335,7 +1336,7 @@ class APIHelper {
   Future<dynamic> getGoogleMapApiKey() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}google_map',
           options: Options(
@@ -1359,7 +1360,7 @@ class APIHelper {
       print('Near by store id: ${global.nearStoreModel?.id}');
       print('Current user id: ${global.currentUser?.id}');
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel?.id ?? 2,
         'user_id': global.currentUser?.id,
@@ -1390,7 +1391,7 @@ class APIHelper {
   Future<dynamic> getMapBoxApiKey() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}mapbox',
           options: Options(
@@ -1412,7 +1413,7 @@ class APIHelper {
   Future<dynamic> getMapByFlag() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}mapby',
           options: Options(
@@ -1434,7 +1435,7 @@ class APIHelper {
   Future<dynamic> getMembershipList() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       response = await dio.get('${global.baseUrl}membership_plan',
           options: Options(
@@ -1457,7 +1458,7 @@ class APIHelper {
   Future<dynamic> getNearbyStore() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'lat': global.lat, 'lng': global.lng});
       response = await dio.post('${global.baseUrl}getneareststore',
           queryParameters: {
@@ -1486,7 +1487,7 @@ class APIHelper {
   Future<dynamic> getPaymentGateways() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       response = await dio.get('${global.baseUrl}payment_gateways',
           options: Options(
             headers: await global.getApiHeaders(true),
@@ -1509,7 +1510,7 @@ class APIHelper {
   Future<dynamic> getProductDetail(int? productId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'product_id': productId,
@@ -1540,7 +1541,7 @@ class APIHelper {
       String? keyWord, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         'keyword': keyWord,
@@ -1577,7 +1578,7 @@ class APIHelper {
   Future<dynamic> getSociety(int? cityId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'city_id': cityId});
       response = await dio.post('${global.baseUrl}society',
           data: formData,
@@ -1601,7 +1602,7 @@ class APIHelper {
   Future<dynamic> getSocietyForAddress() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'store_id': global.nearStoreModel!.id});
       response = await dio.post('${global.baseUrl}societyforaddress',
           data: formData,
@@ -1625,7 +1626,7 @@ class APIHelper {
   Future<dynamic> getStoreCoupons() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'store_id': global.nearStoreModel!.id
@@ -1652,7 +1653,7 @@ class APIHelper {
   Future<dynamic> getSubCategory(int page, int? catId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap(
           {'store_id': global.nearStoreModel!.id, 'cat_id': catId});
 
@@ -1679,7 +1680,7 @@ class APIHelper {
       String? tagName, int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         'tag_name': tagName,
@@ -1716,7 +1717,7 @@ class APIHelper {
   Future<dynamic> getTimeSlot(DateTime? selectedDate) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
@@ -1754,7 +1755,7 @@ class APIHelper {
       int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         'user_id': global.currentUser!.id,
@@ -1794,7 +1795,7 @@ class APIHelper {
   getWalletRechargeHistory(int page) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         "user_id": global.currentUser!.id,
       });
@@ -1821,7 +1822,7 @@ class APIHelper {
   getWalletSpentHistory(int page) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         "user_id": global.currentUser!.id,
       });
@@ -1847,7 +1848,7 @@ class APIHelper {
   getWishListProduct(int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         "user_id": global.currentUser!.id,
@@ -1882,7 +1883,7 @@ class APIHelper {
   Future<dynamic> login(String userPhone) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_phone': userPhone});
       print("FORM DATA FIELDS LOGIN = ${formData.fields}");
         response = await dio.post('${global.baseUrl}login',
@@ -1911,7 +1912,7 @@ class APIHelper {
   Future<dynamic> loginWithEmail(String email, String password) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'email': email,
         'password': password,
@@ -1943,7 +1944,7 @@ class APIHelper {
       {DateTime? selectedDate, String? selectedTime}) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'delivery_date': selectedDate,
@@ -1971,7 +1972,7 @@ class APIHelper {
   Future<dynamic> makeProductRequest(int? addressId, File? imageFile) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'store_id': global.nearStoreModel!.id,
@@ -2002,7 +2003,7 @@ class APIHelper {
   Future<dynamic> membershipStatus() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_id': global.currentUser!.id});
       response = await dio.post('${global.baseUrl}membership_status',
           queryParameters: {
@@ -2029,7 +2030,7 @@ class APIHelper {
   Future<dynamic> myProfile() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_id': global.currentUser!.id});
       response = await dio.post('${global.baseUrl}myprofile',
           queryParameters: {
@@ -2056,7 +2057,7 @@ class APIHelper {
   recentSellingProduct(int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         "user_id": global.currentUser!.id,
@@ -2092,7 +2093,7 @@ class APIHelper {
       String? paymentId, String paymentGateway) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'recharge_status': rechargeStatus,
@@ -2131,7 +2132,7 @@ class APIHelper {
   Future<dynamic> redeemReward() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_id': global.currentUser!.id});
 
       response = await dio.post('${global.baseUrl}redeem_rewards',
@@ -2155,7 +2156,7 @@ class APIHelper {
   Future<dynamic> removeAddress(int? addressId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'address_id': addressId,
       });
@@ -2181,7 +2182,7 @@ class APIHelper {
   Future<dynamic> reOrder(String? cartId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap(
           {'user_id': global.currentUser!.id, 'cart_id': cartId});
 
@@ -2206,7 +2207,7 @@ class APIHelper {
   Future<dynamic> resendOTP(String? userPhone) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'user_phone': userPhone});
       response = await dio.post('${global.baseUrl}resendotp',
           queryParameters: {
@@ -2233,7 +2234,7 @@ class APIHelper {
   Future<dynamic> selectAddressForCheckout(int? addressId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'address_id': addressId});
 
       response = await dio.post('${global.baseUrl}select_address',
@@ -2257,7 +2258,7 @@ class APIHelper {
   Future<dynamic> sendUserFeedback(String feedback) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap(
           {'user_id': global.currentUser!.id, 'feedback': feedback});
       response = await dio.post('${global.baseUrl}user_feedback',
@@ -2284,7 +2285,7 @@ class APIHelper {
   Future<dynamic> showCart() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
       });
@@ -2314,7 +2315,7 @@ class APIHelper {
   Future<dynamic> showRecentSearch() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
       });
@@ -2341,7 +2342,7 @@ class APIHelper {
   Future<dynamic> showTrendingSearchProducts() async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
       });
@@ -2368,7 +2369,7 @@ class APIHelper {
   Future<dynamic> signUp(CurrentUser user) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'name': user.name,
         'user_email': user.email,
@@ -2418,7 +2419,7 @@ class APIHelper {
     // print(appleId);
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       var formData = FormData.fromMap({
         "user_email": userEmail,
@@ -2451,7 +2452,7 @@ class APIHelper {
   spotLightProduct(int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         "user_id": global.currentUser!.id,
@@ -2486,7 +2487,7 @@ class APIHelper {
   Future<dynamic> trackOrder(String? cartId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'cart_id': cartId});
 
       response = await dio.post('${global.baseUrl}trackorder',
@@ -2510,7 +2511,7 @@ class APIHelper {
   Future<dynamic> updateAppSetting(AppSetting appSetting) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_id': global.currentUser!.id,
         'sms': appSetting.sms! ? 1 : 0,
@@ -2609,7 +2610,7 @@ class APIHelper {
   Future<dynamic> updateProfile(CurrentUser user) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
 
       var formData = FormData.fromMap({
         'user_name': user.name,
@@ -2712,7 +2713,7 @@ class APIHelper {
     try {
       // OTP verification after forgot password
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({'phone': phone, 'otp': otp});
       print("HITTING Request ${formData.fields}");
 
@@ -2766,7 +2767,7 @@ class APIHelper {
       String? phone, String otp, String? referralCode) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_phone': phone,
         'otp': otp,
@@ -2796,7 +2797,7 @@ class APIHelper {
       String? phone, String? status, String? referralCode) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'user_phone': phone,
         'status': status,
@@ -2827,7 +2828,7 @@ class APIHelper {
   whatsnewProduct(int page, ProductFilter productFilter) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         "user_id": global.currentUser!.id,
@@ -2862,7 +2863,7 @@ class APIHelper {
   Future<dynamic> getProductRating(int page, int? varientId) async {
     try {
       Response response;
-      var dio = Dio();
+      var dio = createDio();
       var formData = FormData.fromMap({
         'store_id': global.nearStoreModel!.id,
         'varient_id': varientId,
@@ -2890,7 +2891,7 @@ class APIHelper {
   Future<ReviewModel?> getOrderRatings({
     required int orderId,
   }) async {
-    var dio = Dio();
+    var dio = createDio();
 
     final url = "${global.baseUrl}get_order_review/$orderId";
 
@@ -2915,7 +2916,7 @@ class APIHelper {
     required int packaging,
     required int hygiene,
   }) async {
-    var dio = Dio();
+    var dio = createDio();
 
     final url = "${global.baseUrl}submit_order_review";
 
