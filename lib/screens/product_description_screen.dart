@@ -715,7 +715,7 @@ class _ProductDescriptionScreenState extends BaseRouteState {
         height: 35,
         width: 35,
         decoration: BoxDecoration(
-          color: Colors.grey,
+          color: Colors.green[800],
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(Icons.add, color: Colors.white, size: 20),
@@ -815,10 +815,10 @@ class _ProductDescriptionScreenState extends BaseRouteState {
               height: 30,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Color(0xfff1f1f1),
+                color: Colors.green[800],
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: const Icon(Icons.add, color: Colors.black, size: 18),
+              child: const Icon(Icons.add, color: Colors.white, size: 18),
             ),
           ),
         ],
@@ -1060,13 +1060,11 @@ class _ProductDescriptionScreenState extends BaseRouteState {
                                           height: 23,
                                           width: 23,
                                           alignment: Alignment.center,
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .secondary,
+                                          color: Colors.green[800],
                                           child: Icon(
                                             Icons.add,
                                             size: 17.0,
-                                            color: ColorConstants.getBackgroundColor(context),
+                                            color: Colors.white,
                                           ),
                                         ),
                                       )

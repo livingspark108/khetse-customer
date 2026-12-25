@@ -368,15 +368,11 @@ else{
                                     height: 23,
                                     width: 23,
                                     alignment: Alignment.center,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .primaryContainer,
+                                    color: Colors.green[800],
                                     child: Icon(
                                       Icons.add,
                                       size: 17.0,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimaryContainer,
+                                      color: Colors.white,
                                     ),
                                   ),
                                 )

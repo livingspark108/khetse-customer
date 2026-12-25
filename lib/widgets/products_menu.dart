@@ -504,9 +504,7 @@ class _PopularProductsMenuItemState extends State<PopularProductsMenuItem> {
                                                       width: 23,
                                                       alignment:
                                                           Alignment.center,
-                                                      color: Theme.of(context)
-                                                          .colorScheme
-                                                          .onSecondaryContainer,
+                                                      color: Colors.green[800],
                                                       child: Icon(
                                                         MdiIcons.plus,
                                                         size: 17,color: Colors.white,
@@ -531,9 +529,7 @@ class _PopularProductsMenuItemState extends State<PopularProductsMenuItem> {
                                           height: 23,
                                           width: 23,
                                           alignment: Alignment.center,
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .secondaryContainer,
+                                          color: Colors.green[800],
                                           child: Icon(
                                             Icons.add,
                                             size: 17.0,
@@ -694,15 +690,11 @@ class _PopularProductsMenuItemState extends State<PopularProductsMenuItem> {
                                       height: 23,
                                       width: 23,
                                       alignment: Alignment.center,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondaryContainer,
+                                      color: Colors.green[800],
                                       child: Icon(
                                         Icons.add,
                                         size: 17.0,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onSecondaryContainer,
+                                        color: Colors.white,
                                       ),
                                     ),
                                   )
@@ -814,9 +806,7 @@ class _PopularProductsMenuItemState extends State<PopularProductsMenuItem> {
                                               height: 23,
                                               width: 23,
                                               alignment: Alignment.center,
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .primaryContainer,
+                                              color: Colors.green[800],
                                               child: Icon(
                                                 MdiIcons.plus,
                                                 size: 17,

@@ -137,12 +137,10 @@ class _BundleOffersMenuItemState extends State<BundleOffersMenuItem> {
                       padding: EdgeInsets.symmetric(
                           horizontal: 15, vertical: 5),
                       decoration: BoxDecoration(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .secondaryContainer,
+                          color: Colors.green[800],
                           borderRadius:
                           BorderRadius.circular(5)),
-                      child: Text("Add")),
+                      child: Text("Add", style: TextStyle(color: Colors.white))),
                 )
                     : SizedBox(),
                 // Wishlist icon
@@ -382,15 +380,11 @@ class _BundleOffersMenuItemState extends State<BundleOffersMenuItem> {
                                     height: 23,
                                     width: 23,
                                     alignment: Alignment.center,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .primaryContainer,
+                                    color: Colors.green[800],
                                     child: Icon(
                                       Icons.add,
                                       size: 17.0,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimaryContainer,
+                                      color: Colors.white,
                                     ),
                                   ),
                                 )

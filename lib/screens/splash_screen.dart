@@ -52,7 +52,18 @@ class _SplashScreenState extends BaseRouteState {
                 ),
               ),
               alignment: Alignment.center,
-              child: Loader(color: Color(0xff537954)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/icon.png',
+                    width: 100,
+                    height: 100,
+                  ),
+                  SizedBox(height: 20),
+                  Loader(color: Color(0xff537954)),
+                ],
+              ),
             ),
           ],
         ),
