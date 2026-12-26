@@ -13,7 +13,6 @@ import 'package:user/models/cityModel.dart';
 import 'package:user/models/societyModel.dart';
 import 'package:user/models/userModel.dart';
 import 'package:user/screens/home_screen.dart';
-import 'package:user/screens/otp_verification_screen.dart';
 import 'package:user/theme/style.dart';
 import 'package:user/widgets/bottom_button.dart';
 import 'package:user/widgets/my_text_field.dart';
@@ -456,17 +455,11 @@ class _SignUpScreenState extends BaseRouteState {
               if (result.status == "1") {
                 global.currentUser = result.data;
                 global.userProfileController.currentUser = global.currentUser;
+                // Close the loader first: sendOTP opens the OTP screen on success
+                // and shows the error if the code could not be sent.
+                hideLoader();
                 await sendOTP(_cPhoneNumber.text.trim());
-
-
-                  hideLoader();
-                  Get.to(() => OtpVerificationScreen(
-                        analytics: widget.analytics,
-                        observer: widget.observer,
-                        phoneNumber: _cPhoneNumber.text.trim(),
-                        referalCode: _cReferral.text.trim(),
-                      ));
-                }
+              }
               else {
                 hideLoader();
                 showSnackBar(

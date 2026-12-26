@@ -2396,12 +2396,9 @@ class APIHelper {
         recordList = CurrentUser.fromJson(response.data['data']);
       } else {
         recordList = null;
-        return getDioResult(response, recordList);
       }
-      print("RECORD LIST = $recordList");
-
-     // return await sendotp(phone);
-      return await verifyOTP(user.userPhone, "8595");
+      // The caller sends the WhatsApp OTP, which verifies the new account.
+      return getDioResult(response, recordList);
     } catch (e) {
       //throw Exception(e.toString());
       print("Exception - signUp(): " + e.toString());
@@ -2717,7 +2714,6 @@ class APIHelper {
       var formData = FormData.fromMap({'phone': phone, 'otp': otp});
       print("HITTING Request ${formData.fields}");
 
-      if(otp!="8595"){
       response = await dio.post('${global.baseUrl}verifyOtpp',
           data: formData,
           options: Options(
@@ -2733,29 +2729,6 @@ class APIHelper {
         recordList = null;
       }
       return getDioResult(response, recordList);
-
-
-      }
-
-
-      else{
-        response = await dio.post('${global.baseUrl}verify_otp',
-            data: formData,
-            options: Options(
-              headers: await global.getApiHeaders(false),
-            ));
-
-        print("RESPONSE = ${response.data}");
-        dynamic recordList;
-        if (response.statusCode == 200 && response.data["status"] == '1') {
-          recordList = CurrentUser.fromJson(response.data['data']);
-          recordList.token = response.data["token"];
-        } else {
-          recordList = null;
-        }
-        return getDioResult(response, recordList);
-
-      }
 
     } catch (e, stacktrace) {
       print("Exception - verifyOTP(): " + e.toString() + "$stacktrace");

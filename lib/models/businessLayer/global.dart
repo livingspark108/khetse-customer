@@ -25,7 +25,10 @@ String appName = 'Khet Se';
 String appShareMessage =
     "I'm inviting you to use $appName, a simple and easy app to find all required products near by your location. Here's my code [CODE] - just enter it while registration.";
 String appVersion = '1.0';
-String baseUrl = 'https://app.khetse.co/api/';
+// Override with: --dart-define=API_HOST=http://127.0.0.1:8000/
+const String apiHost =
+    String.fromEnvironment('API_HOST', defaultValue: 'https://app.khetse.co/');
+String baseUrl = '${apiHost}api/';
 String placesApiKey = "AIzaSyBdt6B5LE9e7jIrFPG0qmsCNFd9bDiWoAc"; //GOOGLE PLACES API KEY
 int cartCount = 0;
 List<Color> colorList = [

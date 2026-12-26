@@ -97,7 +97,6 @@ class _OtpVerificationScreenState extends BaseRouteState {
                       },
                       onCodeChanged: (code) async {
                         if (code!.length == 6) {
-                          _cOtp.text = code;
                           setState(() {});
                           await _checkOTP(_cOtp.text);
                           FocusScope.of(context).requestFocus(FocusNode());
@@ -247,6 +246,8 @@ class _OtpVerificationScreenState extends BaseRouteState {
                       ));
                 } else {
                   hideLoader();
+                  // Empty the boxes so the customer can type the code again.
+                  _cOtp.clear();
                   showSnackBar(key: _scaffoldKey, snackBarMessage: '${result.message}');
                 }
               } else {
