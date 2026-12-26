@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:user/l10n/app_localizations.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:user/utils/mdi_icons.dart';
 import 'package:readmore/readmore.dart';
 import 'package:user/controllers/cart_controller.dart';
 import 'package:user/models/addtocartmessagestatus.dart';

@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:user/utils/mdi_icons.dart';
 import 'package:user/controllers/cart_controller.dart';
 import 'package:user/models/addtocartmessagestatus.dart';
 import 'package:user/models/businessLayer/global.dart' as global;

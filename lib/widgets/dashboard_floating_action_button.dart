@@ -2,7 +2,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:user/utils/mdi_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:user/models/businessLayer/global.dart' as global;
 import 'package:user/screens/chat_screen.dart';

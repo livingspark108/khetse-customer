@@ -1,30 +1,27 @@
-buildscript {
-    ext.kotlin_version = '1.9.20'
-    repositories {
-        mavenCentral()
-        google()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.3.0'
-
-        classpath 'com.google.gms:google-services:4.4.0'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
-
 allprojects {
     repositories {
-        mavenCentral()
         google()
+        mavenCentral()
     }
 }
 
-rootProject.buildDir = '../build'
+rootProject.layout.buildDirectory = file('../build')
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.layout.buildDirectory = file("${rootProject.layout.buildDirectory.get().asFile}/${project.name}")
+}
+// Older Flutter plugins pin a low compileSdk, but their AndroidX dependencies
+// need 34+. Compile every plugin module against the same SDK as the app.
+subprojects {
+    afterEvaluate { p ->
+        if (p.plugins.hasPlugin('com.android.library')) {
+            p.android.compileSdkVersion = 37
+        }
+    }
+}
+subprojects {
+    project.evaluationDependsOn(':app')
 }
 
 tasks.register("clean", Delete) {
-    delete rootProject.buildDir
+    delete rootProject.layout.buildDirectory
 }

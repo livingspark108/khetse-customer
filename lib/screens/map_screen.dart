@@ -8,7 +8,7 @@ import 'package:user/l10n/app_localizations.dart';
 import 'package:flutter_polyline_points_plus/flutter_polyline_points_plus.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:user/utils/mdi_icons.dart';
 import 'package:timeline_tile/timeline_tile.dart';  // Temporarily disabled
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:user/controllers/order_controller.dart';

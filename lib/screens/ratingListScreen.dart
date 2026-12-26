@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:user/l10n/app_localizations.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:user/utils/mdi_icons.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:user/models/businessLayer/baseRoute.dart';
 import 'package:user/models/rateModel.dart';

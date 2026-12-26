@@ -18,7 +18,7 @@ import 'package:user/screens/productlist_screen.dart';
 import 'package:user/screens/ratingListScreen.dart';
 import 'package:user/widgets/bottom_button.dart';
 import 'package:user/widgets/my_chip.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:user/utils/mdi_icons.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 import 'package:readmore/readmore.dart';
